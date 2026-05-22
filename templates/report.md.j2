@@ -1,0 +1,64 @@
+# 幽灵医嘱检测报告
+
+**生成时间**：{{ generate_time }}
+
+---
+
+## 一、汇总信息
+
+| 项目 | 数值 |
+|------|------|
+| 告警总数 | {{ total_alerts }} |
+| 幽灵医嘱数 | {{ total_ghost_orders }} |
+| 总医嘱数 | {{ total_orders }} |
+| 幽灵率 | {{ "%.2f"|format(ghost_rate) }}% |
+| 涉及病区 | {{ num_depts }} |
+
+---
+
+## 二、超限概览
+
+{% if alert_rows %}
+| 排名 | 病区 | 医生 | 品规 | 幽灵率 | 幽灵/总数 | p̄ | UCL | LCL | 状态 |
+|------|------|------|------|--------|----------|-----|-----|-----|------|
+{% for row in alert_rows %}
+| {{ row.rank }} | {{ row.dept }} | {{ row.doctor }} | {{ row.order_type }} | {{ row.ghost_rate }} | {{ row.ghost_count }}/{{ row.total_count }} | {{ row.p_bar }} | {{ row.ucl }} | {{ row.lcl }} | {{ row.status }} |
+{% endfor %}
+{% else %}
+*暂无超限告警*
+{% endif %}
+
+---
+
+## 三、病区排名
+
+{% if dept_ranking %}
+| 排名 | 病区 | 幽灵医嘱数 |
+|------|------|------------|
+{% for dept, count in dept_ranking %}
+| {{ loop.index }} | {{ dept }} | {{ count }} |
+{% endfor %}
+{% else %}
+*暂无数据*
+{% endif %}
+
+---
+
+## 四、时间线附录
+
+{% if timeline_entries %}
+| 时间 | 医嘱号 | 患者ID | 医生 | 病区 | 品规 | 状态 |
+|------|--------|--------|------|------|------|------|
+{% for entry in timeline_entries %}
+| {{ entry.datetime }} | {{ entry.order_no }} | {{ entry.patient_id }} | {{ entry.doctor }} | {{ entry.dept }} | {{ entry.order_type }} | {{ entry.status }} |
+{% endfor %}
+{% if timeline_entries|length == 50 and (total_ghost_orders - 50) > 0 %}
+*... 还有 {{ total_ghost_orders - 50 }} 条记录*
+{% endif %}
+{% else %}
+*暂无时间线数据*
+{% endif %}
+
+---
+
+*本报告由 ghost-order-spc-detector 自动生成*

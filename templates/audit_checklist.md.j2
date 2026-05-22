@@ -1,0 +1,71 @@
+# {{ dept or "未知病区" }} 幽灵医嘱追溯核查清单
+
+> 生成时间：{{ generate_time }}
+{% if is_cold_start %}
+> **注意**：当前处于冷启动模式，基线数据不足，检测结果仅供参考。
+{% endif %}
+
+---
+
+## 一、异常概述
+
+| 项目 | 内容 |
+|------|------|
+| 病区/科室 | {{ dept }} |
+| 关联医生 | {{ doctor }} |
+| 医嘱类型 | {{ order_type }} |
+| 幽灵医嘱数 | {{ total_ghost_count }} |
+| 检测周期 | {{ period_days }} 天 |
+{% if p_bar is not none %}
+| 基线幽灵率(p̄) | {{ "%.2f"|format(p_bar * 100) }}% |
+| 控制上限(UCL) | {{ "%.2f"|format(ucl * 100) }}% |
+| 当前幽灵率 | {{ "%.2f"|format(p_val * 100) }}% |
+{% endif %}
+
+---
+
+## 二、异常描述
+
+{{ alert_description }}
+
+---
+
+## 三、涉及订单清单
+
+| 序号 | 医嘱号 | 患者ID | 开立时间 | 当前状态 |
+|------|--------|--------|----------|----------|
+{% for order in orders %}
+| {{ loop.index }} | {{ order.order_no }} | {{ order.patient_id }} | {{ order.datetime.strftime("%Y-%m-%d %H:%M") if order.datetime else "未知" }} | {{ order.status }} |
+{% endfor %}
+
+---
+
+## 四、建议核查步骤
+
+1. **核对医嘱执行情况**：联系当班护士，确认上述医嘱是否已执行但未在系统中确认
+2. **排查系统原因**：检查HIS系统接口是否存在故障导致执行记录未同步
+3. **与开单医生确认**：确认是否存在实际操作后未完成确认流程的情况
+4. **查看病区日志**：调取病区操作日志，还原医嘱执行全过程
+5. **填写核查报告**：根据核查结果填写「异常医嘱核查反馈表」
+
+---
+
+## 五、关联责任科室
+
+{% for dept_item in related_depts %}
+- {{ dept_item }}
+{% endfor %}
+
+---
+
+## 六、备注
+
+{% if note %}
+{{ note }}
+{% else %}
+无
+{% endif %}
+
+---
+
+*本清单由 ghost-order-spc-detector 自动生成，仅供内部核查使用*

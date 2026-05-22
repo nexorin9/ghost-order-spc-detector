@@ -1,0 +1,54 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+.env
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & Temp
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CI
+.github/
+*.yml
+*.yaml
+
+# Not needed in container
+scripts/
+tests/
+*.md
+!README.md

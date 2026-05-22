@@ -1,0 +1,1 @@
+"""Test package for ghost-order-spc-detector"""

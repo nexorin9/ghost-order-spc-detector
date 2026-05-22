@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghost-order-spc-detector"
+version = "0.1.0"
+description = "交叉比对 HIS 医嘱系统「开立」与「执行确认」记录，用统计过程控制（SPC）检测幽灵医嘱"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Medical AI Team"}
+]
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[project.scripts]
+ghost-order-spc = "src.cli.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.j2", "*.md"]
